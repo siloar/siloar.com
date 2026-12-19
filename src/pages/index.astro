@@ -1,0 +1,123 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { projects } from '../data/projects';
+
+const featured = projects.filter((p) => p.featured);
+const posts = (await getCollection('blog')).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+---
+
+<BaseLayout title="siloar.com — Yang Xu | Local-First AI Systems & Inference Engineering">
+  <section class="pb-14 border-b border-white/8">
+    <div class="inline-flex items-center gap-2 rounded-full border border-sky-400/25 bg-sky-400/10 px-3 py-1 text-xs font-mono text-sky-300 mb-6">
+      <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+      Yang Xu (@siloar) · Systems &amp; Inference Engineering
+    </div>
+    <h1 class="text-3xl sm:text-5xl font-semibold tracking-tight text-white leading-[1.12] max-w-3xl">
+      Building local-first AI inference engines, low-latency MCP tooling, and multimodal systems.
+    </h1>
+    <p class="mt-5 max-w-2xl text-base sm:text-lg text-slate-400 leading-relaxed">
+      Open-source kernel engineering on Apple Silicon &amp; NVIDIA SM120, zero-hop macOS agent infrastructure, and reproducible local AI pipelines.
+    </p>
+    <div class="mt-8 flex flex-wrap items-center gap-3">
+      <a
+        href="/projects/"
+        class="inline-flex items-center rounded-lg bg-white px-4 py-2.5 text-sm font-medium text-slate-950 hover:bg-slate-200 transition-colors"
+      >
+        Explore Projects
+      </a>
+      <a
+        href="/benchmarks/"
+        class="inline-flex items-center rounded-lg border border-white/12 bg-white/[0.03] px-4 py-2.5 text-sm font-medium text-slate-200 hover:border-white/25 hover:bg-white/[0.06] transition-colors"
+      >
+        View Benchmarks
+      </a>
+    </div>
+  </section>
+
+  <section class="py-10 border-b border-white/8">
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="card-surface rounded-xl p-4">
+        <div class="text-xs font-mono text-slate-500 uppercase tracking-wider">RTX 5090 D · SM120</div>
+        <div class="mt-2 text-2xl font-semibold font-mono text-white">5,919 <span class="text-xs text-sky-400">tok/s</span></div>
+        <div class="mt-1 text-xs text-slate-400">Verbatim edit · NVFP4 + DFlash2</div>
+      </div>
+      <div class="card-surface rounded-xl p-4">
+        <div class="text-xs font-mono text-slate-500 uppercase tracking-wider">Apple M5 Max</div>
+        <div class="mt-2 text-2xl font-semibold font-mono text-white">2,119 <span class="text-xs text-emerald-400">tok/s</span></div>
+        <div class="mt-1 text-xs text-slate-400">Agentic decode · 8.6x vs upstream</div>
+      </div>
+      <div class="card-surface rounded-xl p-4">
+        <div class="text-xs font-mono text-slate-500 uppercase tracking-wider">M=128 Verify</div>
+        <div class="mt-2 text-2xl font-semibold font-mono text-white">26.4x</div>
+        <div class="mt-1 text-xs text-slate-400">oMLX fork · 2,109/2,109 lossless tests</div>
+      </div>
+      <div class="card-surface rounded-xl p-4">
+        <div class="text-xs font-mono text-slate-500 uppercase tracking-wider">macOS Agent Host</div>
+        <div class="mt-2 text-2xl font-semibold font-mono text-white">0-hop</div>
+        <div class="mt-1 text-xs text-slate-400">fast-host-mcp · FS, Shell, Python, Ego</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-12 border-b border-white/8">
+    <div class="flex items-end justify-between mb-6">
+      <div>
+        <h2 class="text-xl font-semibold tracking-tight text-white">Flagship Open-Source Projects</h2>
+        <p class="mt-1 text-sm text-slate-400">Production-tested forks, kernels, and local-first developer tools.</p>
+      </div>
+      <a href="/projects/" class="text-xs font-mono text-sky-400 hover:text-sky-300">All {projects.length} projects &rarr;</a>
+    </div>
+    <div class="grid gap-5 md:grid-cols-3">
+      {featured.map((project) => (
+        <a href={`/projects/${project.slug}/`} class="card-surface rounded-xl p-5 flex flex-col justify-between group">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-mono uppercase tracking-wider text-sky-400">{project.category}</span>
+              <span class="text-xs font-mono text-slate-500 group-hover:text-slate-300 transition-colors">&rarr;</span>
+            </div>
+            <h3 class="mt-2.5 text-lg font-semibold text-white group-hover:text-sky-300 transition-colors font-mono">
+              {project.name}
+            </h3>
+            <p class="mt-2 text-sm text-slate-400 leading-relaxed">{project.tagline}</p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-white/8 grid grid-cols-2 gap-2">
+            {project.metrics.slice(0, 2).map((m) => (
+              <div>
+                <div class="text-[11px] text-slate-500">{m.label}</div>
+                <div class="text-xs font-mono text-slate-200">{m.value}</div>
+              </div>
+            ))}
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="pt-12">
+    <div class="flex items-end justify-between mb-6">
+      <div>
+        <h2 class="text-xl font-semibold tracking-tight text-white">Engineering Notes</h2>
+        <p class="mt-1 text-sm text-slate-400">Benchmarks, architecture breakdowns, and local-first build logs.</p>
+      </div>
+      <a href="/blog/" class="text-xs font-mono text-sky-400 hover:text-sky-300">All posts &rarr;</a>
+    </div>
+    <div class="divide-y divide-white/8 border-y border-white/8">
+      {posts.map((post) => (
+        <a href={`/blog/${post.id}/`} class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 py-4 group">
+          <div>
+            <h3 class="text-base font-medium text-slate-100 group-hover:text-sky-300 transition-colors">
+              {post.data.title}
+            </h3>
+            <p class="mt-1 text-sm text-slate-400 line-clamp-1">{post.data.description}</p>
+          </div>
+          <div class="shrink-0 text-xs font-mono text-slate-500">
+            {post.data.pubDate.toISOString().slice(0, 10)} · {post.data.readingTime}
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

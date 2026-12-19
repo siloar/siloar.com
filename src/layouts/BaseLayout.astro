@@ -1,0 +1,90 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const {
+  title,
+  description = 'Yang Xu (@siloar) — Local-first AI inference engineering, low-latency MCP agent tooling, and multimodal systems.',
+} = Astro.props;
+
+const pathname = Astro.url.pathname;
+const nav = [
+  { label: 'Projects', href: '/projects/' },
+  { label: 'Benchmarks', href: '/benchmarks/' },
+  { label: 'Blog', href: '/blog/' },
+  { label: 'About', href: '/about/' },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="alternate" type="application/rss+xml" title="siloar.com RSS" href="/rss.xml" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+  </head>
+  <body class="min-h-screen flex flex-col selection:bg-sky-500/30 selection:text-sky-100">
+    <header class="sticky top-0 z-30 border-b border-white/8 bg-[#0a0b0e]/85 backdrop-blur-md">
+      <div class="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
+        <a href="/" class="flex items-center gap-2.5 text-sm font-semibold tracking-tight text-white hover:text-sky-300 transition-colors">
+          <span class="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-sky-400/30 bg-sky-500/10 font-mono text-xs text-sky-300">S</span>
+          <span>siloar<span class="text-slate-500">.com</span></span>
+        </a>
+        <nav class="flex items-center gap-6 text-sm">
+          {nav.map((item) => {
+            const active = pathname === item.href || (item.href !== '/' && pathname.startsWith(item.href));
+            return (
+              <a
+                href={item.href}
+                class:list={[
+                  'transition-colors',
+                  active ? 'text-white font-medium' : 'text-slate-400 hover:text-white',
+                ]}
+              >
+                {item.label}
+              </a>
+            );
+          })}
+          <a
+            href="https://github.com/siloar/fast-host-mcp"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hidden sm:inline-flex items-center gap-1.5 rounded-md border border-white/10 bg-white/[0.03] px-2.5 py-1 text-xs font-mono text-slate-300 hover:border-white/25 hover:text-white transition-colors"
+          >
+            @siloar
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="mx-auto w-full max-w-5xl flex-1 px-6 py-12 sm:py-16">
+      <slot />
+    </main>
+
+    <footer class="border-t border-white/8">
+      <div class="mx-auto flex max-w-5xl flex-col sm:flex-row items-start sm:items-center justify-between gap-4 px-6 py-8 text-xs text-slate-500">
+        <div>
+          <span class="font-mono text-slate-400">siloar.com</span> · Yang Xu · Local-First AI Systems &amp; Inference Engineering
+        </div>
+        <div class="flex items-center gap-5 font-mono">
+          <a href="/rss.xml" class="hover:text-slate-300 transition-colors">RSS</a>
+          <a href="/llms.txt" class="hover:text-slate-300 transition-colors">llms.txt</a>
+          <a href="https://x.com/mVjqikIYQH28304" target="_blank" rel="noopener noreferrer" class="hover:text-slate-300 transition-colors">X</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

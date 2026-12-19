@@ -1,0 +1,15 @@
+# siloar.com — Yang Xu (@siloar)
+
+> Local-first AI inference engineering, low-latency MCP agent tooling, and multimodal systems.
+
+## Core Focus
+- Local LLM inference kernel & serving optimization (Apple Silicon M5 Max, NVIDIA RTX 5090 D / SM120)
+- Zero-hop macOS MCP host, browser, and desktop automation (`fast-host-mcp`)
+- Multimodal local pipelines: OCR, layout analysis, TTS, and 3D-to-image rendering (`TapRead`, `Harmonize3D`, `palcraft-fusion`)
+
+## Key Pages
+- `/` — Overview, featured benchmarks, and latest engineering notes
+- `/projects/` — Open-source project index and architecture details
+- `/benchmarks/` — Reproducible Apple M5 Max & RTX 5090 D inference benchmarks
+- `/blog/` — Deep-dive engineering writeups
+- `/about/` — Author profile & contact (`hi@siloar.com`, GitHub `@siloar`)

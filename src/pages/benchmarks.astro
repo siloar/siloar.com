@@ -1,0 +1,84 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { m5MaxBenchmarks, rtx5090Benchmarks } from '../data/benchmarks';
+---
+
+<BaseLayout
+  title="Benchmarks — siloar.com"
+  description="Reproducible Apple M5 Max (oMLX) and NVIDIA RTX 5090 D SM120 (SGLang NVFP4 + DFlash2) inference benchmarks."
+>
+  <div class="mb-10">
+    <h1 class="text-3xl font-semibold tracking-tight text-white">Local LLM Inference Benchmarks</h1>
+    <p class="mt-2 text-slate-400 max-w-2xl">
+      Measured throughput and speedups from open-source kernel &amp; serving forks maintained under <span class="font-mono text-slate-200">@siloar</span>.
+    </p>
+  </div>
+
+  <section class="mb-12">
+    <div class="flex items-baseline justify-between mb-4">
+      <div>
+        <h2 class="text-xl font-semibold text-white">Apple M5 Max · 8-bit oMLX Fork</h2>
+        <p class="text-sm text-slate-400 mt-1">Compared against upstream <code class="font-mono text-sky-300">jundot/omlx@7ddbe4b</code> (26 gated commits · 2,109/2,109 tests).</p>
+      </div>
+      <a href="/projects/omlx-m5max-opt/" class="text-xs font-mono text-sky-400 hover:text-sky-300">Project details &rarr;</a>
+    </div>
+    <div class="card-surface rounded-xl overflow-x-auto">
+      <table class="w-full text-left text-sm">
+        <thead class="border-b border-white/8 text-xs font-mono uppercase text-slate-400">
+          <tr>
+            <th class="px-5 py-3.5">Workload</th>
+            <th class="px-5 py-3.5">Metric</th>
+            <th class="px-5 py-3.5">Result</th>
+            <th class="px-5 py-3.5">Speedup</th>
+            <th class="px-5 py-3.5">Notes</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-white/8 text-slate-200">
+          {m5MaxBenchmarks.map((row) => (
+            <tr>
+              <td class="px-5 py-3.5 font-medium text-white">{row.workload}</td>
+              <td class="px-5 py-3.5 text-slate-400">{row.metric}</td>
+              <td class="px-5 py-3.5 font-mono text-emerald-300">{row.result}</td>
+              <td class="px-5 py-3.5 font-mono text-sky-300">{row.speedup}</td>
+              <td class="px-5 py-3.5 text-xs text-slate-400">{row.notes}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="flex items-baseline justify-between mb-4">
+      <div>
+        <h2 class="text-xl font-semibold text-white">NVIDIA RTX 5090 D (SM120) · SGLang NVFP4 + DFlash2</h2>
+        <p class="text-sm text-slate-400 mt-1">Model: <code class="font-mono text-sky-300">Qwen4-35B-A3B-NVFP4</code> with custom low-M CUTLASS MoE &amp; Wide ContextCopy.</p>
+      </div>
+      <a href="/projects/sglang-rtx5090-opt/" class="text-xs font-mono text-sky-400 hover:text-sky-300">Project details &rarr;</a>
+    </div>
+    <div class="card-surface rounded-xl overflow-x-auto">
+      <table class="w-full text-left text-sm">
+        <thead class="border-b border-white/8 text-xs font-mono uppercase text-slate-400">
+          <tr>
+            <th class="px-5 py-3.5">Workload</th>
+            <th class="px-5 py-3.5">Metric</th>
+            <th class="px-5 py-3.5">Result</th>
+            <th class="px-5 py-3.5">Technique</th>
+            <th class="px-5 py-3.5">Notes</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-white/8 text-slate-200">
+          {rtx5090Benchmarks.map((row) => (
+            <tr>
+              <td class="px-5 py-3.5 font-medium text-white">{row.workload}</td>
+              <td class="px-5 py-3.5 text-slate-400">{row.metric}</td>
+              <td class="px-5 py-3.5 font-mono text-emerald-300">{row.result}</td>
+              <td class="px-5 py-3.5 font-mono text-sky-300">{row.speedup}</td>
+              <td class="px-5 py-3.5 text-xs text-slate-400">{row.notes}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</BaseLayout>

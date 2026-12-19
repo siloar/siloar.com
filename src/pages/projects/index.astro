@@ -1,0 +1,59 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { projects } from '../../data/projects';
+
+const categories = ['Inference & Kernels', 'Agent & MCP', 'Multimodal Systems'] as const;
+---
+
+<BaseLayout
+  title="Projects — siloar.com"
+  description="Open-source AI inference optimizations, macOS MCP agent tooling, and multimodal local systems by Yang Xu (@siloar)."
+>
+  <div class="mb-10">
+    <h1 class="text-3xl font-semibold tracking-tight text-white">Open-Source Projects</h1>
+    <p class="mt-2 text-slate-400 max-w-2xl">
+      Public repositories maintained under <span class="font-mono text-slate-200">@siloar</span> — spanning local LLM kernel engineering, MCP host infrastructure, and applied multimodal tools.
+    </p>
+  </div>
+
+  <div class="space-y-12">
+    {categories.map((cat) => {
+      const items = projects.filter((p) => p.category === cat);
+      return (
+        <section>
+          <h2 class="text-xs font-mono uppercase tracking-widest text-sky-400 mb-4">{cat}</h2>
+          <div class="grid gap-5 md:grid-cols-2">
+            {items.map((p) => (
+              <a href={`/projects/${p.slug}/`} class="card-surface rounded-xl p-6 flex flex-col justify-between group">
+                <div>
+                  <div class="flex items-center justify-between">
+                    <h3 class="text-lg font-semibold font-mono text-white group-hover:text-sky-300 transition-colors">
+                      {p.name}
+                    </h3>
+                    <span class="text-xs font-mono text-slate-500 group-hover:text-slate-300">Details &rarr;</span>
+                  </div>
+                  <p class="mt-2 text-sm text-slate-400 leading-relaxed">{p.tagline}</p>
+                  <div class="mt-4 flex flex-wrap gap-1.5">
+                    {p.stack.map((tag) => (
+                      <span class="rounded bg-white/[0.05] border border-white/8 px-2 py-0.5 text-[11px] font-mono text-slate-300">
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+                <div class="mt-5 pt-4 border-t border-white/8 grid grid-cols-2 gap-3">
+                  {p.metrics.slice(0, 2).map((m) => (
+                    <div>
+                      <div class="text-[11px] text-slate-500">{m.label}</div>
+                      <div class="text-xs font-mono text-slate-200">{m.value}</div>
+                    </div>
+                  ))}
+                </div>
+              </a>
+            ))}
+          </div>
+        </section>
+      );
+    })}
+  </div>
+</BaseLayout>

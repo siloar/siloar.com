@@ -1,0 +1,47 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const posts = (await getCollection('blog')).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+---
+
+<BaseLayout
+  title="Blog — siloar.com"
+  description="Engineering writeups on Apple Silicon & SM120 LLM inference, MCP tooling, and local-first AI systems."
+>
+  <div class="mb-10">
+    <h1 class="text-3xl font-semibold tracking-tight text-white">Engineering Notes</h1>
+    <p class="mt-2 text-slate-400">Benchmark reports, kernel deep dives, and architecture notes.</p>
+  </div>
+
+  <div class="space-y-4">
+    {posts.map((post) => (
+      <a href={`/blog/${post.id}/`} class="card-surface block rounded-xl p-6 group">
+        <div class="flex flex-wrap items-center gap-3 text-xs font-mono text-slate-500">
+          <span>{post.data.pubDate.toISOString().slice(0, 10)}</span>
+          <span>·</span>
+          <span>{post.data.readingTime}</span>
+          {post.data.repoName && (
+            <>
+              <span>·</span>
+              <span class="text-sky-400">{post.data.repoName}</span>
+            </>
+          )}
+        </div>
+        <h2 class="mt-2 text-xl font-semibold text-white group-hover:text-sky-300 transition-colors">
+          {post.data.title}
+        </h2>
+        <p class="mt-2 text-sm text-slate-400 leading-relaxed">{post.data.description}</p>
+        <div class="mt-4 flex flex-wrap gap-1.5">
+          {post.data.tags.map((tag) => (
+            <span class="rounded bg-white/[0.04] border border-white/8 px-2 py-0.5 text-[11px] font-mono text-slate-300">
+              {tag}
+            </span>
+          ))}
+        </div>
+      </a>
+    ))}
+  </div>
+</BaseLayout>

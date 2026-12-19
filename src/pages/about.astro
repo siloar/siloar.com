@@ -1,0 +1,54 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="About — siloar.com"
+  description="About Yang Xu (@siloar) — software developer building local-first AI inference engines, MCP tooling, and multimodal systems."
+>
+  <div class="max-w-3xl space-y-8">
+    <div>
+      <h1 class="text-3xl font-semibold tracking-tight text-white">About Yang Xu</h1>
+      <p class="mt-4 text-base text-slate-300 leading-relaxed">
+        I'm a software developer focused on <strong>local-first AI systems</strong> — pushing consumer and workstation hardware (Apple Silicon M5 Max, NVIDIA RTX 5090 D / SM120) to its practical throughput limits, designing zero-hop MCP agent infrastructure, and shipping multimodal pipelines that run reliably on local machines.
+      </p>
+    </div>
+
+    <div class="card-surface rounded-xl p-6">
+      <h2 class="text-sm font-mono uppercase tracking-wider text-sky-400 mb-3">Technical Focus</h2>
+      <div class="flex flex-wrap gap-2">
+        {[
+          'Local LLM Inference (oMLX / SGLang)',
+          'Speculative Decoding (DFlash2)',
+          'CUDA / CUTLASS MoE / SM120',
+          'AI Coding Agents & MCP',
+          'Multimodal Pipelines (OCR / Layout / TTS / 3D)',
+          'Python',
+          'TypeScript',
+          'Vue 3',
+          'Electron',
+          'Lua',
+        ].map((item) => (
+          <span class="rounded-md bg-white/[0.05] border border-white/8 px-2.5 py-1 text-xs font-mono text-slate-200">
+            {item}
+          </span>
+        ))}
+      </div>
+    </div>
+
+    <div class="card-surface rounded-xl p-6">
+      <h2 class="text-sm font-mono uppercase tracking-wider text-sky-400 mb-3">Links &amp; Contact</h2>
+      <ul class="space-y-2.5 text-sm font-mono text-slate-300">
+        <li>
+          Flagship Repo: <a href="https://github.com/siloar/fast-host-mcp" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:underline">siloar/fast-host-mcp</a>
+        </li>
+        <li>
+          X: <a href="https://x.com/mVjqikIYQH28304" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:underline">@mVjqikIYQH28304</a>
+        </li>
+        <li>
+          Email: <a href="mailto:hi@siloar.com" class="text-sky-400 hover:underline">hi@siloar.com</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</BaseLayout>
